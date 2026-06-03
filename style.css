@@ -1,0 +1,33 @@
+/* Core Native Smooth Scrolling */
+html { 
+    scroll-behavior: smooth;
+    scrollbar-width: none; /* Complete Scrollbar Elimination for Firefox */
+}
+
+/* Lenis integration layout fixes */
+html.lenis, 
+html.lenis body { 
+    height: auto; 
+}
+
+.lenis.lenis-smooth { 
+    scroll-behavior: auto !important; /* Overrides native smooth scroll when Lenis is active to prevent conflicts */
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] { 
+    overscroll-behavior: contain; 
+}
+
+.lenis.lenis-stopped { 
+    overflow: hidden; 
+}
+
+/* Hardware accelerated transition layer optimization */
+.smooth-spin { 
+    will-change: transform; 
+}
+
+/* Complete Scrollbar Elimination for Chrome/Safari/Webkit */
+::-webkit-scrollbar { 
+    display: none; 
+}
